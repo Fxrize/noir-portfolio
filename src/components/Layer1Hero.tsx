@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Eye, Home } from "lucide-react";
-import { PROFILE, PROJECTS, type ProjectId } from "../data/portfolio";
+import { assetPath, PROFILE, PROJECTS, type ProjectId } from "../data/portfolio";
 import {
   ActionStampButton,
   GitHubIcon,
@@ -206,7 +206,7 @@ export function Layer1Hero({
         <div className="relative flex items-center justify-center px-4 md:px-2 py-2 md:py-3">
           <div className="relative w-full max-w-[340px] sm:max-w-[440px] md:max-w-[520px] h-[340px] sm:h-[440px] md:h-[640px] xl:h-[750px] flex items-center justify-center">
             <motion.img
-              src="/images/noir-protagonist.png"
+              src={assetPath("images/noir-protagonist.png")}
               alt="Noir (Haru Okumura) Persona 5 monochrome ink illustration"
               style={{ x: artX, y: artY }}
               initial={{ opacity: 0, scale: 0.94 }}

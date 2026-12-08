@@ -1,5 +1,8 @@
 export type ProjectId = "aloka" | "hobby-kit" | "presensiku";
 
+export const assetPath = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+
 export interface ProjectItem {
   id: ProjectId;
   title: string;
@@ -49,7 +52,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "aloka",
     title: "ALOKA",
     tag: "WEB3 • SOLIDITY",
-    image: "/images/night-workspace.png",
+    image: assetPath("images/night-workspace.png"),
     description:
       "Platform distribusi bantuan pendidikan transparan berbasis Web3 dan smart contract Solidity yang dibangun menggunakan Foundry untuk memastikan pencairan dana dapat diaudit secara terbuka.",
     scale: 3,
@@ -60,7 +63,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "hobby-kit",
     title: "HOBBY-KIT",
     tag: "NEXT.JS • FULLSTACK",
-    image: "/images/hobby-kit.png",
+    image: assetPath("images/hobby-kit.png"),
     description:
       "Platform e-commerce katalog starter kit hobi dwibahasa (ID/EN) yang dibangun dengan Next.js, TypeScript, Tailwind CSS, dan Framer Motion. Terintegrasi dengan Supabase, pembayaran Midtrans, serta asisten chatbot interaktif.",
     scale: 3,
@@ -72,7 +75,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "presensiku",
     title: "PRESENSIKU",
     tag: "JAVA • SPRING",
-    image: "/images/noir-portrait.png",
+    image: assetPath("images/noir-portrait.png"),
     description:
       "Aplikasi web sistem presensi karyawan berbasis Java 27, Spring Boot 4.2, dan Thymeleaf yang menerapkan prinsip OOP polimorfisme pada lapisan bisnis dengan antarmuka mode terang dan gelap.",
     scale: 2,

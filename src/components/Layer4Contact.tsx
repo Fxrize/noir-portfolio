@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CloudRain, Link2, Mail, MapPin, Terminal } from "lucide-react";
-import { PROFILE } from "../data/portfolio";
+import { assetPath, PROFILE } from "../data/portfolio";
 import { RainCanvas, type RainIntensity } from "./RainCanvas";
 import { GitHubIcon, InstagramIcon } from "./SharedUI";
 
@@ -51,7 +51,7 @@ export function Layer4Contact({ onNavigate }: { onNavigate: (id: string) => void
     >
       {/* Background Persona 5 Tokyo Skyline (HD) with Slow Atmospheric Scale */}
       <motion.img
-        src="/images/p5-tokyo-skyline-hd.png"
+        src={assetPath("images/p5-tokyo-skyline-hd.png")}
         alt="Persona 5 Tokyo monochrome skyline at night"
         animate={{ scale: [1, 1.03, 1] }}
         transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
@@ -105,7 +105,7 @@ export function Layer4Contact({ onNavigate }: { onNavigate: (id: string) => void
             <div className="flex items-center gap-2.5 sm:gap-3">
               <div className="w-[46px] h-[46px] sm:w-[58px] sm:h-[58px] border-2 border-white bg-[#1C1C22] overflow-hidden shrink-0">
                 <img
-                  src="/images/noir-portrait.png"
+                  src={assetPath("images/noir-portrait.png")}
                   alt="Noir HUD Avatar"
                   className="w-full h-full object-cover"
                 />

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { PROJECTS, type ProjectId } from "../data/portfolio";
+import { assetPath, PROJECTS, type ProjectId } from "../data/portfolio";
 import {
   ActionStampButton,
   BrandBadge,
@@ -46,7 +46,7 @@ export function Layer2Projects({
           {/* Left Hero Artwork (Noir Creative — seamless mix-blend-multiply) */}
           <div className="hidden md:flex items-end justify-center h-[520px] xl:h-[620px] overflow-hidden">
             <motion.img
-              src="/images/noir-creative.png"
+              src={assetPath("images/noir-creative.png")}
               alt="Noir Persona 5 battle axe creative ink illustration"
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
