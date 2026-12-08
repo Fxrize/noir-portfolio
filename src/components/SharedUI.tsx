@@ -156,16 +156,28 @@ export function AnimatedCounter({ target, suffix = "" }: { target: number; suffi
   );
 }
 
-export function StatPill({ label, value }: { label: string; value: number }) {
+export function StatPill({
+  label,
+  value,
+  suffix = "",
+}: {
+  label: string;
+  value: number | string;
+  suffix?: string;
+}) {
   return (
     <motion.div
       whileHover={{ y: -2 }}
-      transition={{ type: "spring", stiffness: 450, damping: 24 }}
+      transition={{ duration: 0.18, ease: "easeOut" }}
       className="inline-flex items-center gap-1.5 select-none"
     >
       <span className="font-condensed font-bold text-[13px] tracking-wider text-[#0D0D0F]">{label}</span>
       <span className="bg-[#0D0D0F] text-white font-condensed font-extrabold text-[13px] px-2 py-0.5 leading-none">
-        <AnimatedCounter target={value} />
+        {typeof value === "number" ? (
+          <AnimatedCounter target={value} suffix={suffix} />
+        ) : (
+          value
+        )}
       </span>
     </motion.div>
   );
@@ -177,7 +189,7 @@ export function BrandBadge({ onClick }: { onClick?: () => void }) {
       type="button"
       onClick={onClick}
       whileHover={{ scale: 1.04, x: 2 }}
-      whileTap={{ scale: 0.96 }}
+      transition={{ duration: 0.18, ease: "easeOut" }}
       className="flex flex-col items-start text-left cursor-pointer group focus:outline-none"
     >
       <span className="font-serif-display font-black text-[11px] leading-none text-[#0D0D0F]/35 tracking-wider -mb-1 group-hover:text-[#E6165A]/70 transition-colors">
@@ -220,8 +232,7 @@ export function ActionStampButton({ echo, label, onClick, href }: ActionStampBut
   const inner = (
     <motion.div
       whileHover={{ scale: 1.04, y: -2 }}
-      whileTap={{ scale: 0.96 }}
-      transition={{ type: "spring", stiffness: 450, damping: 24 }}
+      transition={{ duration: 0.18, ease: "easeOut" }}
       className="inline-flex flex-col items-end cursor-pointer group select-none"
     >
       <span className="font-serif-display font-bold text-[12px] leading-none text-[#0D0D0F]/35 -mb-1.5 pr-1 group-hover:text-[#E6165A] group-hover:-translate-x-1 transition-all whitespace-nowrap">
@@ -264,9 +275,8 @@ export function SkillBox({
     <motion.button
       type="button"
       onClick={onClick}
-      whileHover={{ y: -4, scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      transition={{ type: "spring", stiffness: 420, damping: 22 }}
+      whileHover={{ y: -2 }}
+      transition={{ duration: 0.18, ease: "easeOut" }}
       className="relative flex flex-col items-center gap-1.5 cursor-pointer group focus:outline-none"
     >
       <div
@@ -278,7 +288,7 @@ export function SkillBox({
           <motion.span
             layoutId={layoutGroupId}
             className="absolute -inset-[3px] border-[3px] border-[#E6165A] pointer-events-none"
-            transition={{ type: "spring", stiffness: 400, damping: 30 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
           />
         )}
         <span className="group-hover:scale-110 transition-transform duration-200">{children}</span>

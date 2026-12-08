@@ -21,15 +21,15 @@ body {
 }
 
 .font-serif-display {
-  font-family: "Bodoni Moda", Georgia, serif;
+  font-family: "Bodoni Moda", "Noto Sans JP", Georgia, serif;
 }
 
 .font-condensed {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Barlow Condensed", "Noto Sans JP", sans-serif;
 }
 
 .font-ui {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Noto Sans JP", sans-serif;
 }
 
 @keyframes marquee-up {

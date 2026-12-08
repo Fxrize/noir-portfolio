@@ -4,14 +4,13 @@ import { X } from "lucide-react";
 import {
   assetPath,
   PROFILE,
-  SIDEBAR_TABS,
   SKILLS,
   type SidebarTabId,
   type SkillId,
 } from "../data/portfolio";
+import { TRANSLATIONS, type Lang } from "../data/i18n";
 import {
   ActionStampButton,
-  AnimatedCounter,
   BrandBadge,
   InkSplatterSvg,
   SectionHeader,
@@ -19,15 +18,23 @@ import {
   SkillSvgIcon,
 } from "./SharedUI";
 
-export function Layer3Skills({ onNavigate }: { onNavigate: (id: string) => void }) {
+const TAB_IDS: SidebarTabId[] = ["ringkasan", "proyek", "keahlian", "studi"];
+
+export function Layer3Skills({
+  onNavigate,
+  lang,
+}: {
+  onNavigate: (id: string) => void;
+  lang: Lang;
+}) {
   const [activeTab, setActiveTab] = useState<SidebarTabId>("keahlian");
   const [activeSkill, setActiveSkill] = useState<SkillId>("react");
   const [cvOpen, setCvOpen] = useState(false);
 
-  const selectedTabObj =
-    SIDEBAR_TABS.find((t) => t.id === activeTab) ?? SIDEBAR_TABS[2];
-  const selectedSkillObj =
-    SKILLS.find((s) => s.id === activeSkill) ?? SKILLS[2];
+  const t = TRANSLATIONS[lang].skills;
+  const selectedTabObj = t.sidebarTabs[activeTab];
+  const selectedSkillItem = SKILLS.find((s) => s.id === activeSkill) ?? SKILLS[2];
+  const selectedSkillDetail = t.skillDetails[selectedSkillItem.id];
 
   return (
     <section
@@ -55,20 +62,20 @@ export function Layer3Skills({ onNavigate }: { onNavigate: (id: string) => void 
           </motion.div>
 
           <div className="hidden md:flex flex-col gap-2.5 w-full">
-            {SIDEBAR_TABS.map((tab) => {
-              const isAct = tab.id === activeTab;
+            {TAB_IDS.map((tabId) => {
+              const isAct = tabId === activeTab;
               return (
                 <button
-                  key={tab.id}
+                  key={tabId}
                   type="button"
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => setActiveTab(tabId)}
                   className="relative text-left px-2.5 py-1 cursor-pointer focus:outline-none group"
                 >
                   {isAct && (
                     <motion.span
                       layoutId="layer3-sidebar-pill"
                       className="absolute inset-0 bg-[#E6165A]"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      transition={{ duration: 0.2, ease: "easeOut" }}
                     />
                   )}
                   <span
@@ -78,7 +85,7 @@ export function Layer3Skills({ onNavigate }: { onNavigate: (id: string) => void 
                         : "text-[#0D0D0F] group-hover:text-[#E6165A]"
                     }`}
                   >
-                    {tab.label}
+                    {t.sidebarTabs[tabId].label}
                   </span>
                 </button>
               );
@@ -113,15 +120,13 @@ export function Layer3Skills({ onNavigate }: { onNavigate: (id: string) => void 
           transition={{ duration: 0.6 }}
           className="relative bg-[#0D0D0F] h-[300px] sm:h-[380px] md:h-auto md:min-h-screen overflow-hidden flex items-end justify-center"
         >
-          <motion.img
+          <img
             src={assetPath("images/noir-portrait.webp")}
             alt="Noir Persona 5 monochrome portrait holding teacup"
             width={960}
             height={1280}
             loading="lazy"
             decoding="async"
-            whileHover={{ scale: 1.04 }}
-            transition={{ duration: 0.5 }}
             className="w-full h-full object-cover object-top select-none"
           />
         </motion.div>
@@ -150,10 +155,10 @@ export function Layer3Skills({ onNavigate }: { onNavigate: (id: string) => void 
           <div className="flex flex-wrap items-start justify-between gap-4 px-4 md:px-10 py-4 md:py-6">
             <nav className="hidden md:flex items-center gap-6 md:gap-8 pt-2">
               {[
-                { label: "BERANDA", id: "beranda", active: false },
-                { label: "TENTANG & SKILL", id: "tentang", active: true },
-                { label: "PROYEK", id: "proyek", active: false },
-                { label: "KONTAK", id: "kontak", active: false },
+                { label: t.topNav.beranda, id: "beranda", active: false },
+                { label: t.topNav.proyek, id: "proyek", active: false },
+                { label: t.topNav.tentang, id: "tentang", active: true },
+                { label: t.topNav.kontak, id: "kontak", active: false },
               ].map((nav) => (
                 <button
                   key={nav.id}
@@ -177,28 +182,28 @@ export function Layer3Skills({ onNavigate }: { onNavigate: (id: string) => void 
 
             <div className="ml-auto">
               <SectionHeader
-                title="PROFIL & SKILL"
-                subtitle={"MAHASISWA COMPUTER SCIENCE\n& FULLSTACK DEVELOPER."}
+                title={t.headerTitle}
+                subtitle={t.headerSubtitle}
               />
             </div>
           </div>
 
           {/* Mobile 2x2 CV Tab Grid (Zero Horizontal Scrollbar) */}
           <div className="grid grid-cols-2 md:hidden gap-2 px-4 pb-3">
-            {SIDEBAR_TABS.map((tab) => {
-              const isAct = tab.id === activeTab;
+            {TAB_IDS.map((tabId) => {
+              const isAct = tabId === activeTab;
               return (
                 <button
-                  key={tab.id}
+                  key={tabId}
                   type="button"
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => setActiveTab(tabId)}
                   className={`min-h-[42px] px-2.5 py-1.5 border font-condensed font-black text-[11px] tracking-[0.12em] whitespace-nowrap text-center transition-colors cursor-pointer ${
                     isAct
                       ? "bg-[#E6165A] border-[#E6165A] text-white"
                       : "bg-white border-[#111114] text-[#0D0D0F]"
                   }`}
                 >
-                  {tab.label}
+                  {t.sidebarTabs[tabId].label}
                 </button>
               );
             })}
@@ -217,19 +222,19 @@ export function Layer3Skills({ onNavigate }: { onNavigate: (id: string) => void 
               <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-white/15 pb-4">
                 <div>
                   <span className="inline-block bg-[#E6165A] px-2.5 py-0.5 font-condensed font-bold text-[11px] tracking-[0.16em] text-white">
-                    RINGKASAN CV • {selectedTabObj.label}
+                    {t.cvSummaryPrefix} • {selectedTabObj.label}
                   </span>
                   <h3 className="font-serif-display font-black text-[22px] xl:text-[26px] tracking-wider text-white mt-1.5">
                     NOIR — FULLSTACK &amp; UI/UX
                   </h3>
                   <p className="font-ui text-[11px] text-white/65 mt-0.5">
-                    Computer Science • Tersedia untuk Magang, Freelance &amp; Kerja
+                    {t.availabilityLine}
                   </p>
                 </div>
 
                 <AnimatePresence mode="wait">
                   <motion.p
-                    key={selectedTabObj.id}
+                    key={`${lang}-${activeTab}`}
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 0.88, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
@@ -241,43 +246,30 @@ export function Layer3Skills({ onNavigate }: { onNavigate: (id: string) => void 
                 </AnimatePresence>
               </div>
 
-              {/* 3-Metric Professional CV Grid */}
-              <div className="grid grid-cols-3 divide-x divide-white/15">
-                <div className="pr-2 sm:pr-3 xl:pr-6">
-                  <div className="font-condensed font-black text-[24px] sm:text-[34px] xl:text-[44px] leading-none text-white">
-                    <AnimatedCounter target={10} />
+              {/* 3-Pillar Professional CV Competencies Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
+                {t.pillars.map((pillar, idx) => (
+                  <div
+                    key={pillar.code}
+                    className={
+                      idx === 0
+                        ? "pb-3 sm:pb-0 sm:pr-4 xl:pr-6"
+                        : idx === 1
+                        ? "py-3 sm:py-0 sm:px-4 xl:px-6"
+                        : "pt-3 sm:pt-0 sm:pl-4 xl:pl-6"
+                    }
+                  >
+                    <span className="font-condensed font-black text-[12px] tracking-[0.2em] text-[#E6165A]">
+                      {pillar.code}
+                    </span>
+                    <h4 className="font-condensed font-black text-[18px] xl:text-[22px] leading-tight tracking-[0.08em] text-white mt-0.5">
+                      {pillar.title}
+                    </h4>
+                    <p className="font-ui text-[10.5px] xl:text-[11px] leading-[16px] text-white/65 mt-1">
+                      {pillar.detail}
+                    </p>
                   </div>
-                  <p className="font-condensed font-bold text-[9.5px] sm:text-[11px] xl:text-[12px] tracking-[0.1em] sm:tracking-[0.14em] text-[#E6165A] mt-1">
-                    REPOSITORI PUBLIK
-                  </p>
-                  <p className="font-ui text-[9px] sm:text-[10px] text-white/60 mt-0.5">
-                    GitHub @Fxrize
-                  </p>
-                </div>
-
-                <div className="px-2 sm:px-3 xl:px-6">
-                  <div className="font-condensed font-black text-[24px] sm:text-[34px] xl:text-[44px] leading-none text-white">
-                    <AnimatedCounter target={86} suffix="+" />
-                  </div>
-                  <p className="font-condensed font-bold text-[9.5px] sm:text-[11px] xl:text-[12px] tracking-[0.1em] sm:tracking-[0.14em] text-[#E6165A] mt-1">
-                    KONTRIBUSI / TAHUN
-                  </p>
-                  <p className="font-ui text-[9px] sm:text-[10px] text-white/60 mt-0.5">
-                    Komitmen Kode Aktif
-                  </p>
-                </div>
-
-                <div className="pl-2 sm:pl-3 xl:pl-6">
-                  <div className="font-condensed font-black text-[24px] sm:text-[34px] xl:text-[44px] leading-none text-white">
-                    <AnimatedCounter target={3} />
-                  </div>
-                  <p className="font-condensed font-bold text-[9.5px] sm:text-[11px] xl:text-[12px] tracking-[0.1em] sm:tracking-[0.14em] text-[#E6165A] mt-1">
-                    PROYEK PRODUKSI
-                  </p>
-                  <p className="font-ui text-[9px] sm:text-[10px] text-white/60 mt-0.5">
-                    Next.js • Web3 • Java
-                  </p>
-                </div>
+                ))}
               </div>
             </motion.div>
 
@@ -300,7 +292,7 @@ export function Layer3Skills({ onNavigate }: { onNavigate: (id: string) => void 
                   NOIR — COMPUTER SCIENCE
                 </h3>
                 <p className="font-condensed font-bold text-[11px] tracking-[0.16em] text-[#6E6E78] mt-0.5">
-                  INDONESIA • TERSEDIA UNTUK KOLABORASI &amp; REKRUTMEN
+                  {t.locationAvailability}
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -334,7 +326,7 @@ export function Layer3Skills({ onNavigate }: { onNavigate: (id: string) => void 
                 {/* Selected Skill Detail Strip */}
                 <AnimatePresence mode="wait">
                   <motion.div
-                    key={selectedSkillObj.id}
+                    key={`${lang}-${selectedSkillItem.id}`}
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
@@ -343,14 +335,14 @@ export function Layer3Skills({ onNavigate }: { onNavigate: (id: string) => void 
                   >
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-condensed font-black text-[13px] tracking-[0.14em] text-[#0D0D0F]">
-                        {selectedSkillObj.name} — {selectedSkillObj.focus}
+                        {selectedSkillItem.name} — {selectedSkillDetail.focus}
                       </span>
                       <span className="bg-[#0D0D0F] text-white px-2 py-0.5 font-condensed font-bold text-[10px] tracking-[0.14em]">
-                        {selectedSkillObj.tier}
+                        {selectedSkillDetail.tier}
                       </span>
                     </div>
                     <p className="font-ui text-[12px] leading-[18px] text-[#6E6E78] mt-1">
-                      {selectedSkillObj.summary}
+                      {selectedSkillDetail.summary}
                     </p>
                   </motion.div>
                 </AnimatePresence>
@@ -358,8 +350,8 @@ export function Layer3Skills({ onNavigate }: { onNavigate: (id: string) => void 
 
               <div className="self-end">
                 <ActionStampButton
-                  echo="UNDUH CV"
-                  label="UNDUH CV"
+                  echo={t.downloadCv}
+                  label={t.downloadCv}
                   onClick={() => setCvOpen(true)}
                 />
               </div>
@@ -388,19 +380,19 @@ export function Layer3Skills({ onNavigate }: { onNavigate: (id: string) => void 
               <div className="flex items-start justify-between border-b-2 border-[#111114] pb-3">
                 <div>
                   <span className="bg-[#E6165A] text-white font-condensed font-bold text-[11px] tracking-[0.16em] px-2 py-0.5">
-                    CURRICULUM VITAE
+                    {t.cvModal.badge}
                   </span>
                   <h4 className="font-serif-display font-black text-[28px] mt-1 text-[#0D0D0F]">
                     NOIR ({PROFILE.handle})
                   </h4>
                   <p className="font-ui text-[12px] text-[#6E6E78]">
-                    Computer Science • UI/UX Designer &amp; Fullstack Developer
+                    {t.cvModal.subtitle}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setCvOpen(false)}
-                  aria-label="Tutup CV"
+                  aria-label={t.cvModal.closeAria}
                   className="p-1.5 border-2 border-[#111114] hover:bg-[#0D0D0F] hover:text-white transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
@@ -411,23 +403,23 @@ export function Layer3Skills({ onNavigate }: { onNavigate: (id: string) => void 
                 <p className="italic text-[#6E6E78]">"{PROFILE.tagline}"</p>
                 <div>
                   <p className="font-condensed font-black text-[13px] tracking-wider uppercase text-[#E6165A]">
-                    Stack Utama
+                    {t.cvModal.coreStack}
                   </p>
                   <p>Node.js, TypeScript, React, Next.js, Figma, Tailwind CSS, Java Spring Boot, Solidity</p>
                 </div>
                 <div>
                   <p className="font-condensed font-black text-[13px] tracking-wider uppercase text-[#E6165A]">
-                    Proyek Unggulan
+                    {t.cvModal.featuredProjects}
                   </p>
                   <ul className="list-disc pl-4 space-y-1">
                     <li>
-                      <strong>Hobby-Kit</strong> — E-commerce katalog starter kit Next.js + Supabase + Midtrans + Chatbot.
+                      <strong>Hobby-Kit</strong> — {t.cvModal.hobbyKitDesc}
                     </li>
                     <li>
-                      <strong>Aloka</strong> — Platform distribusi bantuan pendidikan berbasis Web3 &amp; Solidity.
+                      <strong>Aloka</strong> — {t.cvModal.alokaDesc}
                     </li>
                     <li>
-                      <strong>Presensiku</strong> — Sistem presensi karyawan Java 27 + Spring Boot + Thymeleaf.
+                      <strong>Presensiku</strong> — {t.cvModal.presensikuDesc}
                     </li>
                   </ul>
                 </div>
@@ -440,7 +432,7 @@ export function Layer3Skills({ onNavigate }: { onNavigate: (id: string) => void 
                   rel="noreferrer"
                   className="border-2 border-[#111114] bg-[#0D0D0F] text-white font-condensed font-bold text-[13px] tracking-widest px-4 py-2 hover:bg-[#E6165A] hover:border-[#E6165A] transition-colors"
                 >
-                  BUKA PROFIL GITHUB
+                  {t.cvModal.openGithub}
                 </a>
               </div>
             </motion.div>

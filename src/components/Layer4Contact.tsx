@@ -2,12 +2,20 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CloudRain, Link2, Mail, MapPin, Terminal } from "lucide-react";
 import { assetPath, PROFILE } from "../data/portfolio";
+import { TRANSLATIONS, type Lang } from "../data/i18n";
 import { RainCanvas, type RainIntensity } from "./RainCanvas";
 import { GitHubIcon, InstagramIcon } from "./SharedUI";
 
-export function Layer4Contact({ onNavigate }: { onNavigate: (id: string) => void }) {
+export function Layer4Contact({
+  onNavigate,
+  lang,
+}: {
+  onNavigate: (id: string) => void;
+  lang: Lang;
+}) {
   const [rainMode, setRainMode] = useState<RainIntensity>("heavy");
   const [toast, setToast] = useState<string | null>(null);
+  const t = TRANSLATIONS[lang].contact;
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -24,16 +32,16 @@ export function Layer4Contact({ onNavigate }: { onNavigate: (id: string) => void
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       if (e.key.toLowerCase() === "g") {
-        showToast("Membuka GitHub @Fxrize...");
+        showToast(t.toastOpenGithub);
         window.open(PROFILE.githubUrl, "_blank", "noopener,noreferrer");
       } else if (e.key.toLowerCase() === "i") {
-        showToast("Membuka Instagram @yawnn1x_...");
+        showToast(t.toastOpenIg);
         window.open(PROFILE.instagramUrl, "_blank", "noopener,noreferrer");
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [t.toastOpenGithub, t.toastOpenIg]);
 
   const cycleRain = () => {
     setRainMode((prev) =>
@@ -42,7 +50,11 @@ export function Layer4Contact({ onNavigate }: { onNavigate: (id: string) => void
   };
 
   const rainLabel =
-    rainMode === "heavy" ? "DERAS" : rainMode === "light" ? "GERIMIS" : "MATI";
+    rainMode === "heavy"
+      ? t.rainModes.heavy
+      : rainMode === "light"
+      ? t.rainModes.light
+      : t.rainModes.off;
 
   return (
     <section
@@ -83,7 +95,7 @@ export function Layer4Contact({ onNavigate }: { onNavigate: (id: string) => void
         className="hidden md:flex flex-col items-center gap-1 absolute left-[76%] top-[21%] z-20 pointer-events-none"
       >
         <span className="font-condensed font-bold text-[10px] tracking-[0.2em] text-white drop-shadow">
-          TERSEDIA
+          {t.beacon}
         </span>
         <div className="relative w-12 h-1 bg-[#0D0D0F] overflow-hidden">
           <motion.div
@@ -95,7 +107,7 @@ export function Layer4Contact({ onNavigate }: { onNavigate: (id: string) => void
       </motion.div>
 
       {/* HUD OVERLAY CONTENT */}
-      <div className="relative z-20 mx-auto max-w-[1440px] min-h-[100svh] md:min-h-screen px-4 sm:px-6 md:px-10 pt-6 pb-24 md:py-8 flex flex-col justify-between">
+      <div className="relative z-20 mx-auto max-w-[1440px] min-h-[100svh] md:min-h-screen px-4 sm:px-6 md:px-10 pt-6 pb-24 md:pt-8 md:pb-20 flex flex-col justify-between">
         {/* Top Row: Profile HUD + Shortcut Hints */}
         <div className="flex flex-col sm:flex-row items-start justify-between gap-6">
           {/* Top-Left Profile & Availability HUD */}
@@ -130,16 +142,16 @@ export function Layer4Contact({ onNavigate }: { onNavigate: (id: string) => void
                 <div className="flex items-center gap-1.5 mt-1 text-white/90">
                   <MapPin className="w-3 h-3 shrink-0" />
                   <span className="font-ui font-semibold text-[9.5px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.14em] whitespace-nowrap">
-                    COMPUTER SCIENCE • INDONESIA
+                    {t.location}
                   </span>
                 </div>
               </div>
             </div>
 
             <p className="font-condensed font-bold text-[14px] leading-[19px] tracking-[0.14em] text-white/95 drop-shadow">
-              TERBUKA UNTUK KOLABORASI PROYEK,
+              {t.openCollabLine1}
               <br />
-              FREELANCE UI/UX &amp; FULLSTACK WEB
+              {t.openCollabLine2}
             </p>
           </motion.div>
 
@@ -157,11 +169,11 @@ export function Layer4Contact({ onNavigate }: { onNavigate: (id: string) => void
               rel="noreferrer"
               className="hidden md:inline-flex items-center gap-2 font-condensed font-bold text-[12px] tracking-[0.14em] hover:text-[#E6165A] transition-colors"
             >
-              <span>TEKAN</span>
+              <span>{t.pressKey}</span>
               <kbd className="w-5 h-5 bg-white text-[#0D0D0F] font-condensed font-black text-[13px] flex items-center justify-center">
                 G
               </kbd>
-              <span>BUKA GITHUB @FXRIZE</span>
+              <span>{t.openGithubHint}</span>
             </a>
 
             <a
@@ -170,11 +182,11 @@ export function Layer4Contact({ onNavigate }: { onNavigate: (id: string) => void
               rel="noreferrer"
               className="hidden md:inline-flex items-center gap-2 font-condensed font-bold text-[12px] tracking-[0.14em] hover:text-[#E6165A] transition-colors"
             >
-              <span>TEKAN</span>
+              <span>{t.pressKey}</span>
               <kbd className="w-5 h-5 bg-white text-[#0D0D0F] font-condensed font-black text-[13px] flex items-center justify-center">
                 I
               </kbd>
-              <span>BUKA INSTAGRAM @YAWNN1X_</span>
+              <span>{t.openIgHint}</span>
             </a>
 
             <button
@@ -183,7 +195,7 @@ export function Layer4Contact({ onNavigate }: { onNavigate: (id: string) => void
               className="min-h-[44px] md:min-h-0 mt-1 inline-flex items-center gap-1.5 border border-white/75 bg-[#0D0D0F]/90 text-white px-3 py-1.5 md:px-2.5 md:py-1 font-condensed font-bold text-[11px] tracking-[0.14em] hover:border-[#E6165A] transition-colors cursor-pointer"
             >
               <CloudRain className="w-3.5 h-3.5 text-[#E6165A]" />
-              HUJAN: {rainLabel}
+              {t.rainLabelPrefix}: {rainLabel}
             </button>
           </motion.div>
         </div>
@@ -219,7 +231,7 @@ export function Layer4Contact({ onNavigate }: { onNavigate: (id: string) => void
               </a>
               <span className="inline-flex items-center gap-1.5 font-condensed font-bold text-[11px] tracking-[0.14em] text-white/80">
                 <span className="w-2 h-2 rounded-full bg-[#E6165A] animate-pulse" />
-                SIAP UNTUK PROYEK BARU
+                {t.readyForProjects}
               </span>
             </div>
 
@@ -307,28 +319,28 @@ export function Layer4Contact({ onNavigate }: { onNavigate: (id: string) => void
                 onClick={() => onNavigate("beranda")}
                 className="absolute left-6 top-[20px] font-condensed font-bold text-[9px] tracking-[0.14em] text-white/75 hover:text-[#E6165A] cursor-pointer"
               >
-                BERANDA
+                {t.sitemap.beranda}
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate("proyek")}
                 className="absolute left-[122px] top-[20px] font-condensed font-bold text-[9px] tracking-[0.14em] text-white/75 hover:text-[#E6165A] cursor-pointer"
               >
-                KARYA
+                {t.sitemap.proyek}
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate("tentang")}
                 className="absolute left-[164px] top-[78px] font-condensed font-bold text-[9px] tracking-[0.14em] text-white/75 hover:text-[#E6165A] cursor-pointer"
               >
-                SKILL
+                {t.sitemap.tentang}
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate("kontak")}
                 className="absolute left-[229px] top-[20px] font-condensed font-bold text-[9px] tracking-[0.14em] text-[#E6165A] cursor-pointer"
               >
-                KONTAK
+                {t.sitemap.kontak}
               </button>
             </div>
           </motion.div>
@@ -346,9 +358,9 @@ export function Layer4Contact({ onNavigate }: { onNavigate: (id: string) => void
               href={PROFILE.figmaUrl}
               target="_blank"
               rel="noreferrer"
-              title="Buka Desain Figma"
-              whileHover={{ scale: 1.12 }}
-              whileTap={{ scale: 0.94 }}
+              title={t.titles.figma}
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.16, ease: "easeOut" }}
               className="absolute left-1/2 top-[18px] -translate-x-1/2 w-[56px] h-[56px] rotate-45 bg-[#0D0D0F]/85 border-[1.5px] border-white/80 flex items-center justify-center hover:border-[#E6165A] transition-colors"
             >
               <span className="-rotate-45 font-condensed font-black text-[13px] tracking-wider text-white">
@@ -361,9 +373,9 @@ export function Layer4Contact({ onNavigate }: { onNavigate: (id: string) => void
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noreferrer"
-              title="Buka GitHub @Fxrize"
-              whileHover={{ scale: 1.12 }}
-              whileTap={{ scale: 0.94 }}
+              title={t.titles.github}
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.16, ease: "easeOut" }}
               className="absolute left-[18px] top-1/2 -translate-y-1/2 w-[56px] h-[56px] rotate-45 bg-[#990B3A]/95 border-2 border-white flex items-center justify-center shadow-[0_0_20px_rgba(230,22,90,0.45)]"
             >
               <span className="-rotate-45 text-white">
@@ -376,9 +388,9 @@ export function Layer4Contact({ onNavigate }: { onNavigate: (id: string) => void
               href={PROFILE.instagramUrl}
               target="_blank"
               rel="noreferrer"
-              title="Buka Instagram @yawnn1x_"
-              whileHover={{ scale: 1.12 }}
-              whileTap={{ scale: 0.94 }}
+              title={t.titles.instagram}
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.16, ease: "easeOut" }}
               className="absolute right-[18px] top-1/2 -translate-y-1/2 w-[56px] h-[56px] rotate-45 bg-[#E6E6EE]/95 border-[1.5px] border-white flex items-center justify-center text-[#0D0D0F]"
             >
               <span className="-rotate-45">
@@ -389,13 +401,13 @@ export function Layer4Contact({ onNavigate }: { onNavigate: (id: string) => void
             {/* Bottom Diamond: Copy Handle / Contact */}
             <motion.button
               type="button"
-              title="Salin Handle @Fxrize"
+              title={t.titles.copy}
               onClick={() => {
                 navigator.clipboard?.writeText("https://github.com/Fxrize");
-                showToast("Tautan GitHub @Fxrize disalin!");
+                showToast(t.toastCopied);
               }}
-              whileHover={{ scale: 1.12 }}
-              whileTap={{ scale: 0.94 }}
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.16, ease: "easeOut" }}
               className="absolute left-1/2 bottom-[18px] -translate-x-1/2 w-[56px] h-[56px] rotate-45 bg-[#0D0D0F]/85 border-[1.5px] border-white/80 flex items-center justify-center hover:border-[#E6165A] transition-colors cursor-pointer"
             >
               <span className="-rotate-45 text-white">
