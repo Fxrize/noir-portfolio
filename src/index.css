@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  --bg-paper: #f8f8f8;
+  --bg-ink: #0d0d0f;
+  --bg-charcoal: #1c1c22;
+  --accent-crimson: #e6165a;
+  --accent-crimson-dark: #990b3a;
+  --text-dark: #0d0d0f;
+  --text-light: #ffffff;
+  --text-muted: #6e6e78;
+  --border-ink: #111114;
+  --border-subtle: #d4d4dc;
+}
+
+html,
+body {
+  scroll-behavior: smooth;
+  background-color: var(--bg-ink);
+  overflow-x: clip;
+}
+
+.font-serif-display {
+  font-family: "Bodoni Moda", Georgia, serif;
+}
+
+.font-condensed {
+  font-family: "Barlow Condensed", sans-serif;
+}
+
+.font-ui {
+  font-family: "Inter", sans-serif;
+}
+
+@keyframes marquee-up {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-up {
+  animation: marquee-up 20s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-left {
+  animation: marquee-left 18s linear infinite;
+  will-change: transform;
+}
+
+.ink-halftone {
+  background-image: radial-gradient(rgba(13, 13, 15, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-up,
+  .animate-marquee-left {
+    animation: none;
+  }
+}
