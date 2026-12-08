@@ -22,7 +22,7 @@ export function App() {
   const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIntroDone(true), 650);
+    const timer = window.setTimeout(() => setIntroDone(true), 250);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -59,7 +59,7 @@ export function App() {
           <motion.div
             initial={{ y: 0 }}
             exit={{ y: "-100%" }}
-            transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }}
             className="fixed inset-0 z-50 bg-[#0D0D0F] flex items-center justify-center border-b-[6px] border-[#E6165A]"
           >
             <motion.div

@@ -45,6 +45,7 @@ export function RainCanvas({ intensity = "heavy" }: { intensity?: RainIntensity 
     }
 
     let animId = 0;
+    let isVisible = true;
     let width = 0;
     let height = 0;
     let dpr = 1;
@@ -196,13 +197,39 @@ export function RainCanvas({ intensity = "heavy" }: { intensity?: RainIntensity 
         ctx.stroke();
       }
 
-      animId = requestAnimationFrame(render);
+      if (isVisible && !document.hidden) {
+        animId = requestAnimationFrame(render);
+      } else {
+        animId = 0;
+      }
     };
 
-    animId = requestAnimationFrame(render);
+    const syncLoop = () => {
+      const shouldRun = isVisible && !document.hidden;
+      if (shouldRun && animId === 0) {
+        animId = requestAnimationFrame(render);
+      } else if (!shouldRun && animId !== 0) {
+        cancelAnimationFrame(animId);
+        animId = 0;
+      }
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? false;
+        syncLoop();
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(canvas);
+    document.addEventListener("visibilitychange", syncLoop);
+
+    syncLoop();
     return () => {
-      cancelAnimationFrame(animId);
+      if (animId !== 0) cancelAnimationFrame(animId);
       ro.disconnect();
+      io.disconnect();
+      document.removeEventListener("visibilitychange", syncLoop);
     };
   }, [intensity]);
 

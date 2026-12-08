@@ -51,8 +51,12 @@ export function Layer4Contact({ onNavigate }: { onNavigate: (id: string) => void
     >
       {/* Background Persona 5 Tokyo Skyline (HD) with Slow Atmospheric Scale */}
       <motion.img
-        src={assetPath("images/p5-tokyo-skyline-hd.png")}
+        src={assetPath("images/p5-tokyo-skyline-hd.webp")}
         alt="Persona 5 Tokyo monochrome skyline at night"
+        width={1376}
+        height={768}
+        loading="lazy"
+        decoding="async"
         animate={{ scale: [1, 1.03, 1] }}
         transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
         className="absolute inset-0 w-full h-full object-cover object-bottom md:object-center select-none"
@@ -105,8 +109,12 @@ export function Layer4Contact({ onNavigate }: { onNavigate: (id: string) => void
             <div className="flex items-center gap-2.5 sm:gap-3">
               <div className="w-[46px] h-[46px] sm:w-[58px] sm:h-[58px] border-2 border-white bg-[#1C1C22] overflow-hidden shrink-0">
                 <img
-                  src={assetPath("images/noir-portrait.png")}
+                  src={assetPath("images/noir-portrait.webp")}
                   alt="Noir HUD Avatar"
+                  width={58}
+                  height={58}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>

@@ -46,8 +46,12 @@ export function Layer2Projects({
           {/* Left Hero Artwork (Noir Creative — seamless mix-blend-multiply) */}
           <div className="hidden md:flex items-end justify-center h-[520px] xl:h-[620px] overflow-hidden">
             <motion.img
-              src={assetPath("images/noir-creative.png")}
+              src={assetPath("images/noir-creative.webp")}
               alt="Noir Persona 5 battle axe creative ink illustration"
+              width={960}
+              height={1280}
+              loading="lazy"
+              decoding="async"
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.25 }}
@@ -100,6 +104,8 @@ export function Layer2Projects({
                       <img
                         src={activeProject.image}
                         alt={activeProject.title}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -154,6 +160,8 @@ export function Layer2Projects({
                         <img
                           src={proj.image}
                           alt={proj.title}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                         />
                       </div>

@@ -114,8 +114,12 @@ export function Layer3Skills({ onNavigate }: { onNavigate: (id: string) => void 
           className="relative bg-[#0D0D0F] h-[300px] sm:h-[380px] md:h-auto md:min-h-screen overflow-hidden flex items-end justify-center"
         >
           <motion.img
-            src={assetPath("images/noir-portrait.png")}
+            src={assetPath("images/noir-portrait.webp")}
             alt="Noir Persona 5 monochrome portrait holding teacup"
+            width={960}
+            height={1280}
+            loading="lazy"
+            decoding="async"
             whileHover={{ scale: 1.04 }}
             transition={{ duration: 0.5 }}
             className="w-full h-full object-cover object-top select-none"

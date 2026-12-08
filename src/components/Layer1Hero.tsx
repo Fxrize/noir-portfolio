@@ -206,8 +206,12 @@ export function Layer1Hero({
         <div className="relative flex items-center justify-center px-4 md:px-2 py-2 md:py-3">
           <div className="relative w-full max-w-[340px] sm:max-w-[440px] md:max-w-[520px] h-[340px] sm:h-[440px] md:h-[640px] xl:h-[750px] flex items-center justify-center">
             <motion.img
-              src={assetPath("images/noir-protagonist.png")}
+              src={assetPath("images/noir-protagonist.webp")}
               alt="Noir (Haru Okumura) Persona 5 monochrome ink illustration"
+              width={960}
+              height={1280}
+              decoding="async"
+              fetchPriority="high"
               style={{ x: artX, y: artY }}
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -348,6 +352,7 @@ export function Layer1Hero({
                     <img
                       src={proj.image}
                       alt={proj.title}
+                      decoding="async"
                       className={`w-full h-full object-cover transition-transform duration-300 ${
                         isHovered || isActive ? "scale-105" : "scale-100"
                       }`}
