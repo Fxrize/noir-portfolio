@@ -80,7 +80,7 @@ export function Layer1Hero({
         mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
         mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
       }}
-      className="relative min-h-[100svh] md:min-h-screen w-full overflow-hidden bg-[#F8F8F8] text-[#0D0D0F] border-b-2 border-[#111114]"
+      className="relative min-h-[100svh] md:min-h-screen w-full overflow-hidden bg-[#F8F8F8] text-[#0D0D0F] border-b-2 border-[#111114] md:snap-start md:snap-always"
     >
       {/* Ink Splatters */}
       <InkSplatterSvg className="absolute -left-6 top-10 w-[340px] opacity-80" />

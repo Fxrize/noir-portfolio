@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { assetPath, PROJECTS, type ProjectId } from "../data/portfolio";
+import { PROJECTS, type ProjectId } from "../data/portfolio";
 import { TRANSLATIONS, type Lang } from "../data/i18n";
+import { NoirAsciiArt } from "./NoirAsciiArt";
 import {
   ActionStampButton,
   BrandBadge,
@@ -35,7 +36,7 @@ export function Layer2Projects({
   return (
     <section
       id="proyek"
-      className="relative md:min-h-screen w-full overflow-hidden bg-[#F8F8F8] text-[#0D0D0F] border-b-2 border-[#111114]"
+      className="relative md:min-h-screen w-full overflow-hidden bg-[#F8F8F8] text-[#0D0D0F] border-b-2 border-[#111114] md:snap-start md:snap-always"
     >
       <InkSplatterSvg className="absolute right-8 bottom-8 w-[340px] opacity-75" />
 
@@ -51,21 +52,9 @@ export function Layer2Projects({
 
         {/* Main Content Split — unified from 768px (md:) upward */}
         <div className="grid grid-cols-1 md:grid-cols-[minmax(200px,29%)_1fr] xl:grid-cols-[390px_1fr] gap-5 xl:gap-8 items-end my-4 xl:my-6">
-          {/* Left Hero Artwork (Noir Creative — seamless mix-blend-multiply) */}
-          <div className="hidden md:flex items-end justify-center h-[520px] xl:h-[620px] overflow-hidden">
-            <motion.img
-              src={assetPath("images/noir-creative.webp")}
-              alt="Noir Persona 5 battle axe creative ink illustration"
-              width={960}
-              height={1280}
-              loading="lazy"
-              decoding="async"
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full h-full object-contain object-bottom mix-blend-multiply brightness-[1.03] contrast-[1.04] select-none"
-            />
+          {/* Left Hero Artwork (Noir Battle Axe — Real Selectable ASCII Art) */}
+          <div className="hidden md:flex items-center justify-center h-[500px] xl:h-[590px] w-full overflow-hidden">
+            <NoirAsciiArt />
           </div>
 
           {/* Right Project Stage & Details */}

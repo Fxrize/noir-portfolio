@@ -20,6 +20,12 @@ body {
   overflow-x: clip;
 }
 
+@media (min-width: 768px) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+}
+
 .font-serif-display {
   font-family: "Bodoni Moda", "Noto Sans JP", Georgia, serif;
 }
@@ -68,6 +74,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+    scroll-snap-type: none;
   }
   .animate-marquee-up,
   .animate-marquee-left {

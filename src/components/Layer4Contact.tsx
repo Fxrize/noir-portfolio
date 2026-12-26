@@ -59,7 +59,7 @@ export function Layer4Contact({
   return (
     <section
       id="kontak"
-      className="relative min-h-[100svh] md:min-h-screen w-full overflow-hidden bg-[#0D0D0F] text-white"
+      className="relative min-h-[100svh] md:min-h-screen w-full overflow-hidden bg-[#0D0D0F] text-white md:snap-start md:snap-always"
     >
       {/* Background Persona 5 Tokyo Skyline (HD) with Slow Atmospheric Scale */}
       <motion.img

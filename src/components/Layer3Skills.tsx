@@ -39,7 +39,7 @@ export function Layer3Skills({
   return (
     <section
       id="tentang"
-      className="relative md:min-h-screen w-full overflow-hidden bg-[#F8F8F8] text-[#0D0D0F] border-b-2 border-[#111114]"
+      className="relative md:min-h-screen w-full overflow-hidden bg-[#F8F8F8] text-[#0D0D0F] border-b-2 border-[#111114] md:snap-start md:snap-always"
     >
       <InkSplatterSvg className="absolute right-8 bottom-8 w-[340px] opacity-75" />
 
@@ -364,6 +364,7 @@ export function Layer3Skills({
       <AnimatePresence>
         {cvOpen && (
           <motion.div
+            data-modal-open="true"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

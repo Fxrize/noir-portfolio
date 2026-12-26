@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Globe } from "lucide-react";
 import type { ProjectId } from "./data/portfolio";
@@ -34,6 +34,8 @@ export function App() {
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
+  const wheelLockRef = useRef(false);
+  const wheelTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     try {
@@ -68,6 +70,69 @@ export function App() {
     }
 
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onWheel = (e: WheelEvent) => {
+      if (window.innerWidth < 768) return;
+      if (e.ctrlKey) return;
+      if (document.querySelector('[data-modal-open="true"]')) return;
+      if (Math.abs(e.deltaY) < 8) return;
+
+      const els = SECTION_IDS.map((s) => document.getElementById(s.id)).filter(
+        (el): el is HTMLElement => Boolean(el)
+      );
+      if (els.length === 0) return;
+
+      let currentIdx = 0;
+      let minDist = Infinity;
+      els.forEach((el, idx) => {
+        const dist = Math.abs(el.getBoundingClientRect().top);
+        if (dist < minDist) {
+          minDist = dist;
+          currentIdx = idx;
+        }
+      });
+
+      const currentEl = els[currentIdx];
+      const rect = currentEl.getBoundingClientRect();
+      const goingDown = e.deltaY > 0;
+
+      // Allow scrolling inside sections taller than viewport before snapping away
+      if (rect.height > window.innerHeight + 24) {
+        if (goingDown && rect.bottom > window.innerHeight + 24) return;
+        if (!goingDown && rect.top < -24) return;
+      }
+
+      e.preventDefault();
+      if (wheelLockRef.current) return;
+
+      const targetIdx = goingDown
+        ? Math.min(els.length - 1, currentIdx + 1)
+        : Math.max(0, currentIdx - 1);
+
+      if (targetIdx === currentIdx) return;
+
+      wheelLockRef.current = true;
+      setActiveSection(SECTION_IDS[targetIdx].id);
+      els[targetIdx].scrollIntoView({ behavior: "smooth", block: "start" });
+
+      if (wheelTimerRef.current !== null) {
+        window.clearTimeout(wheelTimerRef.current);
+      }
+      wheelTimerRef.current = window.setTimeout(() => {
+        wheelLockRef.current = false;
+        wheelTimerRef.current = null;
+      }, 680);
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      if (wheelTimerRef.current !== null) {
+        window.clearTimeout(wheelTimerRef.current);
+      }
+    };
   }, []);
 
   const cycleLang = () => {
